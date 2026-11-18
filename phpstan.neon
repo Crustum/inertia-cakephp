@@ -1,0 +1,34 @@
+includes:
+    - phpstan-baseline.neon
+    - vendor/cakedc/cakephp-phpstan/extension.neon
+
+parameters:
+    level: 7
+    paths:
+        - src
+    bootstrapFiles:
+        - tests/bootstrap.php
+    cakeDC:
+        appNamespace: Crustum\InertiaCakephp
+    tmpDir: build/phpstan
+    ignoreErrors:
+        -
+            identifier: new.static
+            reportUnmatched: false
+        -
+            message: '#Trait Crustum\\InertiaCakephp\\Controller\\ControllerTrait is used zero times#'
+            paths:
+                - src/Controller/ControllerTrait.php
+            reportUnmatched: false
+        -
+            message: '#Trait Crustum\\InertiaCakephp\\TestSuite\\PrecognitionTestTrait is used zero times#'
+            paths:
+                - src/TestSuite/PrecognitionTestTrait.php
+            reportUnmatched: false
+        -
+            message: '#Trait Crustum\\InertiaCakephp\\TestSuite\\InertiaAssertionsTrait is used zero times#'
+            paths:
+                - src/TestSuite/InertiaAssertionsTrait.php
+            reportUnmatched: false
+
+services:
